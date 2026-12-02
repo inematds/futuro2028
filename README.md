@@ -50,7 +50,7 @@ Não há programa. O kit é conteúdo:
 |---|---|
 | `ESCADA.md` (e `ESCADA.en.md`, `ESCADA.es.md`) | Os 5 degraus, como reconhecer o degrau de uma tarefa, como subir um degrau, o que fica com você e os números com fonte. É o arquivo que a IA da pessoa lê. |
 | `guia/` | Página do guia (PT) com `en/` e `es/`, servida pelo GitHub Pages. |
-| `arte/gera-escada.sh` | Gera o banner da escada pelo Codex (`image_gen`, assinatura): `arte/gera-escada.sh <pt\|en\|es> <saida.png> <9:16\|16:9>`. |
+| `arte/gera-escada.sh` | Gera o banner da escada pelo Codex (precisa da imagem de referência do Nei em `arte/ref-escada-nei.png`, que não vai para o repositório) (`image_gen`, assinatura): `arte/gera-escada.sh <pt\|en\|es> <saida.png> <9:16\|16:9>`. |
 | `arte/gera-fotos.sh` | Gera as fotos sem texto do guia (perfis e questões) pelo Codex. |
 | `capa/capa.png` | Capa do catálogo do portal. |
 
