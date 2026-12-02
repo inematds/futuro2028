@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<!--
+  Guia (PT) da Escada 2028 (repo futuro2028). Versões: en/ e es/. Números: ESCADA.md (fonte e data de cada um).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escada 2028 — 2028 will be for the few: find your automation step</title>
+<meta name="description" content="Free kit from INEMA. The five steps of automation, from manual to autonomous, and a prompt for your AI to tell you which step each of your tasks is on and which one to climb in 30 days.">
+<meta property="og:title" content="Escada 2028 — find your step">
+<meta property="og:description" content="2028 will be for the few. AI is already climbing the ladder. Find your step. Free at inema.club, right on the web.">
+<meta property="og:image" content="https://inematds.github.io/futuro2028/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/futuro2028/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/futuro2028/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/futuro2028/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo do vigia ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:center}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+  /* padrão v2: manchete em 3 linhas, banner alinhado ao topo */
+  .manchete{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+  .hero .f2{align-self:start}
+  @media (max-width:900px){.manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}}
+  /* futuro2028: escada */
+  .escada-fig{margin:26px 0 8px}.escada-fig img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
+  .esc{width:100%;max-width:340px;display:block;margin:0 auto}
+  .esc .d{fill:var(--nd);stroke:var(--line);stroke-width:2}
+  .esc .dl{font:800 20px Sora,sans-serif;fill:var(--mut);text-anchor:middle}
+  .nota-relogio{margin-top:18px}
+  @keyframes pulsa{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+  .esc[data-n="1"] .d1{fill:#ef4444;stroke:none;animation:pulsa 2.4s ease-in-out infinite}
+  .esc[data-n="1"] .d1+*{}
+  .esc[data-n="2"] .d1{fill:#ef4444;opacity:.35;stroke:none}
+  .esc[data-n="2"] .d2{fill:#f97316;stroke:none;animation:pulsa 2.4s ease-in-out infinite}
+  .esc[data-n="2"] .d2+*{}
+  .esc[data-n="3"] .d1{fill:#ef4444;opacity:.35;stroke:none}
+  .esc[data-n="3"] .d2{fill:#f97316;opacity:.35;stroke:none}
+  .esc[data-n="3"] .d3{fill:#facc15;stroke:none;animation:pulsa 2.4s ease-in-out infinite}
+  .esc[data-n="3"] .d3+*{}
+  .esc[data-n="4"] .d1{fill:#ef4444;opacity:.35;stroke:none}
+  .esc[data-n="4"] .d2{fill:#f97316;opacity:.35;stroke:none}
+  .esc[data-n="4"] .d3{fill:#facc15;opacity:.35;stroke:none}
+  .esc[data-n="4"] .d4{fill:#22c55e;stroke:none;animation:pulsa 2.4s ease-in-out infinite}
+  .esc[data-n="4"] .d4+*{}
+  .esc[data-n="5"] .d1{fill:#ef4444;opacity:.35;stroke:none}
+  .esc[data-n="5"] .d2{fill:#f97316;opacity:.35;stroke:none}
+  .esc[data-n="5"] .d3{fill:#facc15;opacity:.35;stroke:none}
+  .esc[data-n="5"] .d4{fill:#22c55e;opacity:.35;stroke:none}
+  .esc[data-n="5"] .d5{fill:#22d3ee;stroke:none;animation:pulsa 2.4s ease-in-out infinite}
+  .esc[data-n="5"] .d5+*{}
+  .esc text{pointer-events:none}
+  .esc[data-n="1"] text:nth-of-type(1){fill:#0c0c10}
+  .esc[data-n="2"] text:nth-of-type(2){fill:#0c0c10}
+  .esc[data-n="3"] text:nth-of-type(3){fill:#0c0c10}
+  .esc[data-n="4"] text:nth-of-type(4){fill:#0c0c10}
+  .esc[data-n="5"] text:nth-of-type(5){fill:#0c0c10}
+  @media (prefers-reduced-motion:reduce){.esc .d{animation:none!important}}
+</style>
+
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections">
+    <a href="#degraus">5 steps</a><a href="#importantes">Key questions</a><a href="#comecar">Hands-on</a><a href="#video">Videos</a><a href="#prova">Measured</a>
+  </nav>
+  <span class="lang" aria-label="Language">
+    <a href="../">PT</a>
+    <a class="on" href="./" aria-current="true">EN</a>
+    <a href="../es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="vigia">Escada 2028</span> <span class="esp">The 5 steps of automation</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">2028 will be for the few.</span> <span class="l">AI is already climbing.</span> <span class="l"><em>Find your step.</em></span></span>
+    </h1>
+    <p class="lead">If you still do by hand what AI already does on its own, you're falling behind, and almost nobody measures it. Escada 2028 ("escada" is Portuguese for ladder) splits work into five steps, from manual to autonomous. You paste a prompt into the AI you already use, and it shows you which step each of your tasks is on and which one to climb first, in 30 days.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-en.jpg" alt="Escada 2028: AI is already climbing on its own, find your step" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" id="copiarTopo" href="#comecar">Copy the prompt and start
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#degraus">See the 5 steps</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free, no coding: you paste a prompt into Claude, ChatGPT, or Gemini.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>All you need is a list of your week's tasks and about 20 minutes.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Measured: more than 80% of the new code accepted at Anthropic in May 2026 was written by the AI itself.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="A person starts climbing a long ladder, one step at a time" width="1100" height="734"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">In one sentence</p>
+  <p class="frase"><strong>You want to reach 2028 on the side of those who direct AI, not those who were replaced by it.</strong> Escada 2028 is a free kit that shows the five steps of automation and gives you a ready-made prompt so your AI can measure where you are:</p>
+  <ul class="tres-j">
+    <li><b>the 5 steps</b>, from "you do everything" to "AI handles it and calls you";</li>
+    <li><b>your step today</b>, task by task;</li>
+    <li><b>the next step</b>, with a 30-day plan and what should stay with you.</li>
+  </ul>
+  <p class="mut">A forecast is not a fact: every number on this page has a source and a date.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Who it's for</p>
+  <h2>It's for you if…</h2>
+  <div class="publicos">
+    <article class="pub"><img src="../assets/quem-escritorio.jpg" alt="A confident office professional while AI organizes spreadsheets and emails" loading="lazy" width="1200" height="800">
+      <h3>You work in an office</h3>
+      <p>Spreadsheets, email, reports, and checking fill your week. You want to know which of those tasks AI already does on its own before someone decides that for you.</p>
+      <p class="usa">Use: <b>your step today</b></p></article>
+    <article class="pub"><img src="../assets/quem-autonomo.jpg" alt="A freelance creator checks on a phone a job that AI finished" loading="lazy" width="1200" height="800">
+      <h3>You work for yourself</h3>
+      <p>Every hour of yours is worth money. Moving two tasks from step 1 to step 3 gives you back hours for what only you can do: serving clients, creating, selling.</p>
+      <p class="usa">Use: <b>the next step</b></p></article>
+    <article class="pub"><img src="../assets/quem-dono.jpg" alt="A small business owner decides with the team which tasks move up first" loading="lazy" width="1200" height="800">
+      <h3>You have a team</h3>
+      <p>You want a simple map to decide what AI takes on, what the team only checks, and what never leaves a person's hands.</p>
+      <p class="usa">Use: <b>the 5 steps</b> and what stays with you</p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="Escada 2028: list your tasks, AI finds the step, climb one in 30 days" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">How it works</p>
+  <h2>How it works, in 3 stages</h2>
+  <p class="sub">You work in stage 1 and decide in stage 3. AI does the math in between.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>List your week's tasks</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Paste the prompt and answer: the 10 tasks that take most of your time and how many hours each one takes.</p></div>
+      <p class="porque"><span>Why</span>Nobody climbs the whole ladder at once. You climb it task by task.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>AI finds the step for each one</h3></header>
+      <div class="quem"><span class="tag ia">The AI</span><p>Reads the kit's 5 steps and sorts each task: who starts it, who does most of it, and when you step in.</p></div>
+      <p class="porque"><span>Why</span>Three simple questions tell you the step. No spreadsheet, no jargon.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>You climb one step in 30 days</h3></header>
+      <div class="quem"><span class="tag ia">The AI</span><p>Suggests the 2 tasks that give you back the most hours and builds a 4-week plan, one action per week.</p></div>
+      <div class="quem"><span class="tag">You</span><p>Say yes to what makes sense. Anything critical still needs your approval.</p></div>
+      <p class="porque"><span>Why</span>One step at a time, with control, is what works. Climbing everything at once is the most common mistake.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== OS 5 DEGRAUS ========== -->
+<section id="degraus"><div class="wrap">
+  <p class="kicker">The 5 steps</p>
+  <h2>Five steps, from manual to autonomous</h2>
+  <p class="sub">"AL" stands for automation level. The higher the step, the less you do and the more you decide.</p>
+  <figure class="largo escada-fig"><img src="../assets/escada-en.jpg" alt="Neon staircase with the five steps: AL1 manual, AL2 assisted, AL3 autonomous, AL4 verification, AL5 fully autonomous, rising from 2027 to 2028" loading="lazy" width="1600" height="900"></figure>
+  <div class="jeitos-l">
+    <article class="jeito-l">
+      <div class="jl-diag"><svg class="esc" data-n="1" viewBox="0 0 340 200" role="img" aria-label="Step 1 of 5 lit">
+    <rect class="d d1" x="10"  y="150" width="64" height="40" rx="8"/>
+    <rect class="d d2" x="74"  y="118" width="64" height="72" rx="8"/>
+    <rect class="d d3" x="138" y="86"  width="64" height="104" rx="8"/>
+    <rect class="d d4" x="202" y="54"  width="64" height="136" rx="8"/>
+    <rect class="d d5" x="266" y="22"  width="64" height="168" rx="8"/>
+    <text class="dl" x="42" y="176">1</text><text class="dl" x="106" y="144">2</text><text class="dl" x="170" y="112">3</text><text class="dl" x="234" y="80">4</text><text class="dl" x="298" y="48">5</text>
+  </svg></div>
+      <div class="jl-txt">
+        <p class="num">Step 1 · AL1</p>
+        <h3>Manual: you do everything</h3>
+        <p class="bom">You start, do, and finish. AI isn't involved.</p>
+        <p>This is where almost all repetitive work sits: copying data from an email into a spreadsheet, putting together the same report every Friday, answering the same customer question.</p>
+        <p class="analogia"><b>In everyday life:</b> washing dishes by hand every day, even with a dishwasher in the kitchen.</p>
+        <ul class="chips"><li>who does it: you</li><li>to move up: do the next one with AI at your side</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag"><svg class="esc" data-n="2" viewBox="0 0 340 200" role="img" aria-label="Step 2 of 5 lit">
+    <rect class="d d1" x="10"  y="150" width="64" height="40" rx="8"/>
+    <rect class="d d2" x="74"  y="118" width="64" height="72" rx="8"/>
+    <rect class="d d3" x="138" y="86"  width="64" height="104" rx="8"/>
+    <rect class="d d4" x="202" y="54"  width="64" height="136" rx="8"/>
+    <rect class="d d5" x="266" y="22"  width="64" height="168" rx="8"/>
+    <text class="dl" x="42" y="176">1</text><text class="dl" x="106" y="144">2</text><text class="dl" x="170" y="112">3</text><text class="dl" x="234" y="80">4</text><text class="dl" x="298" y="48">5</text>
+  </svg></div>
+      <div class="jl-txt">
+        <p class="num">Step 2 · AL2</p>
+        <h3>Assisted: AI helps you</h3>
+        <p class="bom">You lead; AI gives you drafts, ideas, and summaries.</p>
+        <p>You ask for a draft reply and rewrite it, or ask for a document summary and decide what to do. Every stage still goes through your hands.</p>
+        <p class="analogia"><b>In everyday life:</b> the GPS on your phone. It suggests the route, but you're the one driving.</p>
+        <ul class="chips"><li>who does it: you, with AI at your side</li><li>to move up: save the prompt that worked and turn it into a script</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag"><svg class="esc" data-n="3" viewBox="0 0 340 200" role="img" aria-label="Step 3 of 5 lit">
+    <rect class="d d1" x="10"  y="150" width="64" height="40" rx="8"/>
+    <rect class="d d2" x="74"  y="118" width="64" height="72" rx="8"/>
+    <rect class="d d3" x="138" y="86"  width="64" height="104" rx="8"/>
+    <rect class="d d4" x="202" y="54"  width="64" height="136" rx="8"/>
+    <rect class="d d5" x="266" y="22"  width="64" height="168" rx="8"/>
+    <text class="dl" x="42" y="176">1</text><text class="dl" x="106" y="144">2</text><text class="dl" x="170" y="112">3</text><text class="dl" x="234" y="80">4</text><text class="dl" x="298" y="48">5</text>
+  </svg></div>
+      <div class="jl-txt">
+        <p class="num">Step 3 · AL3</p>
+        <h3>Autonomous with control: AI does it, you approve</h3>
+        <p class="bom">AI does the whole task; nothing counts until you say yes.</p>
+        <p>AI builds the weekly report from start to finish and you approve it before it goes out. It's the right step for almost anything involving money, customers, or contracts.</p>
+        <p class="analogia"><b>In everyday life:</b> your accountant prepares the whole tax return, and you only sign after reading it.</p>
+        <ul class="chips"><li>who does it: AI</li><li>you: approve</li><li>to move up: about 10 approvals with no corrections</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag"><svg class="esc" data-n="4" viewBox="0 0 340 200" role="img" aria-label="Step 4 of 5 lit">
+    <rect class="d d1" x="10"  y="150" width="64" height="40" rx="8"/>
+    <rect class="d d2" x="74"  y="118" width="64" height="72" rx="8"/>
+    <rect class="d d3" x="138" y="86"  width="64" height="104" rx="8"/>
+    <rect class="d d4" x="202" y="54"  width="64" height="136" rx="8"/>
+    <rect class="d d5" x="266" y="22"  width="64" height="168" rx="8"/>
+    <text class="dl" x="42" y="176">1</text><text class="dl" x="106" y="144">2</text><text class="dl" x="170" y="112">3</text><text class="dl" x="234" y="80">4</text><text class="dl" x="298" y="48">5</text>
+  </svg></div>
+      <div class="jl-txt">
+        <p class="num">Step 4 · AL4</p>
+        <h3>Verification: you only check</h3>
+        <p class="bom">AI does it and delivers; you check a sample or the end result.</p>
+        <p>AI reconciles the bank statement every day and you only look at the mismatches. You stop doing and start checking. In Anthropic's AI research, Claude was already leading 26% of the work in August 2026, according to the AI Futures Project.</p>
+        <p class="analogia"><b>In everyday life:</b> an airplane's autopilot. The pilot isn't flying, but watches the instruments the whole time.</p>
+        <ul class="chips"><li>who does it: AI</li><li>you: check</li><li>to move up: only with a clear error signal</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag"><svg class="esc" data-n="5" viewBox="0 0 340 200" role="img" aria-label="Step 5 of 5 lit">
+    <rect class="d d1" x="10"  y="150" width="64" height="40" rx="8"/>
+    <rect class="d d2" x="74"  y="118" width="64" height="72" rx="8"/>
+    <rect class="d d3" x="138" y="86"  width="64" height="104" rx="8"/>
+    <rect class="d d4" x="202" y="54"  width="64" height="136" rx="8"/>
+    <rect class="d d5" x="266" y="22"  width="64" height="168" rx="8"/>
+    <text class="dl" x="42" y="176">1</text><text class="dl" x="106" y="144">2</text><text class="dl" x="170" y="112">3</text><text class="dl" x="234" y="80">4</text><text class="dl" x="298" y="48">5</text>
+  </svg></div>
+      <div class="jl-txt">
+        <p class="num">Step 5 · AL5</p>
+        <h3>Fully autonomous: AI handles it and calls you</h3>
+        <p class="bom">AI runs, monitors, and fixes; you only step in when it calls.</p>
+        <p>An agent that replies, schedules, and follows up on payments, and calls you for the exceptions. In August 2026, not even Anthropic had a task on this step. It's for very few things, and only with a clear rule for when to stop.</p>
+        <p class="analogia"><b>In everyday life:</b> your home alarm. It keeps watch on its own and only calls you when something is out of the ordinary.</p>
+        <ul class="chips"><li>who does it: AI</li><li>you: answer the call</li><li>never for a critical task without review</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>AL1</th><th>AL2</th><th>AL3</th><th>AL4</th><th>AL5</th></tr></thead>
+    <tbody>
+      <tr><th>Who starts</th><td>you</td><td>you</td><td>AI, on your request</td><td>AI</td><td>AI</td></tr>
+      <tr><th>Who does most of it</th><td>you</td><td>you</td><td>AI</td><td>AI</td><td>AI</td></tr>
+      <tr><th>When you step in</th><td>for everything</td><td>at every stage</td><td>to approve</td><td>to check</td><td>when it calls</td></tr>
+      <tr><th>OK for critical tasks?</th><td>yes</td><td>yes</td><td>yes</td><td>with care</td><td>no</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="mut nota-relogio">Want to measure your ladder in hours per week, with a chart and a projection? <a href="https://inematds.github.io/relogio-2027/guia/en/" target="_blank" rel="noopener">Relógio 2027</a> uses the same five-step ladder, with slightly different names and divisions (there, step 3 is "AI collaborates" and step 4 "AI leads and you review").</p>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Key questions</p>
+  <h2>Two questions before you climb</h2>
+  <div class="questao" id="tudo">
+  <h3 class="q-tit"><span>1</span>Should I take everything to step 5?</h3>
+  <p class="sub">No. Step 5 is for very few things. Climbing without control is the most common way to get it wrong: on June 25, 2025, Gartner predicted that more than 40% of AI agent projects will be canceled by the end of 2027, due to cost, unclear value, or weak risk controls.</p>
+  <figure class="largo m"><img src="../assets/q-degrau5.jpg" alt="In the cockpit, hands off the yoke, the pilot checks the autopilot instruments" loading="lazy" width="1200" height="800"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What can go all the way up</h3>
+      <p>A repeated task, with a clear error signal and easy to undo: sorting email, summarizing meetings, updating a spreadsheet, sending a deadline reminder.</p>
+    </div>
+    <div class="bloco">
+      <h3>What stops at step 3 or 4</h3>
+      <p>Anything involving money, health, contracts, customer data, or that can't be undone. AI does it; you approve or check. The kit's prompt already sets these tasks apart.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>In everyday life:</b> you let the machine wash the dishes on its own, but you don't let anyone sign a check in your name.</p>
+  </div>
+
+  <div class="questao" id="agora">
+  <h3 class="q-tit"><span>2</span>Why now, and not in 2028?</h3>
+  <p class="sub">Because the escalator is already moving. What has been measured so far isn't mass unemployment: it's the entry door closing on those who still do everything by hand.</p>
+  <figure class="largo m"><img src="../assets/q-agora.jpg" alt="A neon escalator goes up while some people stand still looking at their phones" loading="lazy" width="1200" height="800"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What has been measured</h3>
+      <p>At Anthropic, more than 80% of the code merged in May 2026 was written by Claude, and juniors fell from 27% to 9% of technical hires. At Stanford, employment of 22- to 25-year-olds in the occupations most exposed to AI is about 19% below expected.</p>
+    </div>
+    <div class="bloco">
+      <h3>What is a forecast</h3>
+      <p>The authors of the AI 2027 scenario put a 35% to 65% chance on an AI that automates all office work appearing before 2028. It's a forecast, not a fact. But if you wait for the forecast to come true before starting, you'll be late.</p>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE COMEÇAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Before you start</p>
+  <h2>What you need, and what the kit doesn't promise</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>You need</h3>
+      <ul class="lista sim">
+        <li><div><strong>An AI you already use.</strong><span>Claude, ChatGPT, or Gemini, on the web or in the app. The free version works.</span></div></li>
+        <li><div><strong>A list of your week's tasks.</strong><span>It doesn't have to be ready: the AI asks and builds it with you.</span></div></li>
+        <li><div><strong>About 20 minutes.</strong><span>That's the time to answer the questions and read the plan.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>The kit doesn't promise</h3>
+      <ul class="lista">
+        <li><div><strong>To tell the future.</strong><span>A forecast is a forecast. The kit shows what has been measured, with source and date.</span></div></li>
+        <li><div><strong>To measure your hours on its own.</strong><span>Relógio 2027 is the one that measures in hours, with a script.</span></div></li>
+        <li><div><strong>To do the task for you.</strong><span>It gives you the step and the plan. The climbing is up to you and your AI.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Hands-on</p>
+  <h2>To start, paste this prompt into your AI</h2>
+  <ol class="tres">
+    <li><p>Open Claude, ChatGPT, or Gemini in a new chat.</p></li>
+    <li><p>Paste the prompt and answer the questions about your week.</p></li>
+    <li><p>Pick the 2 tasks you'll move up and follow the 30-day plan.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>The text is for the AI. You don't need to understand it, just copy it.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+    </div>
+<pre id="pedidoTxt">Read the Escada 2028: https://github.com/inematds/futuro2028/blob/main/ESCADA.en.md
+It describes the 5 steps of automation (AL1 manual, AL2 assisted, AL3 AI does it and I approve, AL4 I only check, AL5 AI handles it and calls me).
+
+1. First of all, ask me what I do and which 10 tasks take up most of my week, with the hours for each one.
+2. For each task, say which step it is on today, using the three questions in the file (who starts, who does most of it, when I step in). Show it in a table.
+3. Tell me what share of my hours is already on step 3 or higher.
+4. Pick the 2 tasks that give me back the most hours if they move up one step and build a 4-week plan, one action per week.
+5. Flag the critical tasks (money, health, contracts, customer data, anything that can't be undone): those stop at step 3 or 4.
+Use plain language. Don't treat forecasts as facts and don't make up numbers: use only the ones in the file, with their dates.
+If you can't open the link, use only the five steps described here and don't cite any numbers.
+Answer in English (US).</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Just want to understand, without doing anything?</h3><p class="mut">The five steps above are the whole explanation. Read each one and see where your tasks are.</p></div>
+    <div class="bloco"><h3>Where to download?</h3><p class="mut">There's nothing to install: the kit is the text of the steps, read by your AI. It's in the repository <a href="https://github.com/inematds/futuro2028" target="_blank" rel="noopener">github.com/inematds/futuro2028</a>.</p></div>
+    <div class="bloco"><h3>Want to go further?</h3><p class="mut">To measure the ladder in hours, with a projection, use <a href="https://inematds.github.io/relogio-2027/guia/en/" target="_blank" rel="noopener">Relógio 2027</a>. For the 10 AI forecasts for 2027, with the date to check each one, see <a href="https://inematds.github.io/placar-ia-2027/guia/en/" target="_blank" rel="noopener">Placar 2027</a>. How the kit is made is in the <a href="https://github.com/inematds/futuro2028/blob/main/README.en.md" target="_blank" rel="noopener">README</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VÍDEOS ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Videos</p>
+  <h2>Rather watch?</h2>
+  <div class="videos">
+    <figure class="short"><a href="https://www.youtube.com/shorts/uGqQoUf0fu4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/uGqQoUf0fu4/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption>The goal: 100,000 robots a year. Which step will you be on?</figcaption></figure>
+    <!-- SHORT-ESCADA: entra o Short da escada (lives4) quando publicado -->
+  </div>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+</div></section>
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Measured</p>
+  <h2>What has been measured, with source and date</h2>
+  <div class="numeros">
+    <div class="numero"><b>&gt; 80%</b><span>of the code merged at Anthropic in May 2026 was written by Claude (Anthropic).</span></div>
+    <div class="numero"><b>16 h</b><span>of human work: Claude Mythos Preview can already handle half of the tasks of that size (METR, independent lab, checked on 11/28/2026).</span></div>
+    <div class="numero"><b>27% → 9%</b><span>was the drop in juniors among Anthropic's technical hires (Anthropic, October 16, 2026).</span></div>
+    <div class="numero"><b>26%</b><span>of Anthropic's AI research was already being led by Claude in August 2026, and nothing was on step 5 (reported by the AI Futures Project, November 10, 2026).</span></div>
+  </div>
+  <p class="sub">The 26% figure is reported by the AI Futures Project, as used in Relógio 2027: it applies to Anthropic's AI research, not to the whole company, and has not been independently verified. The 35% to 65% forecast for before 2028 is from the same authors. The roughly 19% drop in employment of 22- to 25-year-olds in exposed occupations is from the Stanford Digital Economy Lab (August 12, 2026).</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">FAQ</p>
+  <h2>Questions before you start</h2>
+  <div class="faq">
+    <details><summary>Do I need to code?</summary><p>No. You paste the prompt into a chat and answer the AI's questions.</p></details>
+    <details><summary>Does it cost anything?</summary><p>The kit is free and open. The free version of Claude, ChatGPT, or Gemini works.</p></details>
+    <details><summary>Will AI take my job by 2028?</summary><p>Nobody knows. What has been measured so far is less hiring of people just starting out, not mass layoffs. When you climb the ladder, you start directing AI instead of competing with it.</p></details>
+    <details><summary>How is it different from Relógio 2027?</summary><p>Escada 2028 is the quick conversation: in 20 minutes you know your step and what to do next. Relógio 2027 measures in hours per week, with a script and a projection up to step 5.</p></details>
+    <details><summary>Can I put company data in the prompt?</summary><p>You don't need to. Describe your tasks in everyday words ("checking invoices", "answering customers"), with no names, amounts, or customer data.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>And you: which step are you on today?</h2>
+  <p>Come tell us and see more free kits at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, right on the web.</p>
+  <div class="cta"><a class="btn" href="#comecar">Go to the prompt</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Escada 2028 · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/futuro2028" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+
+
+<script>
+(function(){
+  var K='futuro2028-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Dark theme' : 'Light theme'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copied'; av.textContent='Prompt copied.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Select the text and copy'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  var topo=document.getElementById('copiarTopo'); if(topo) topo.addEventListener('click',function(){ if(direto()) ok(); });
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+</script>
+</body>
+</html>

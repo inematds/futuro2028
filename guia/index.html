@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<!--
+  Guia (PT) da Escada 2028 (repo futuro2028). Versões: en/ e es/. Números: ESCADA.md (fonte e data de cada um).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escada 2028 — 2028 será para poucos: descubra o seu degrau da automação</title>
+<meta name="description" content="Kit grátis do INEMA. Os cinco degraus da automação, do manual ao autônomo, e um pedido para a sua IA dizer em que degrau está cada tarefa sua e qual subir em 30 dias.">
+<meta property="og:title" content="Escada 2028 — descubra o seu degrau">
+<meta property="og:description" content="2028 será para poucos. A IA já sobe a escada. Descubra o seu degrau. Grátis no inema.club, direto na internet.">
+<meta property="og:image" content="https://inematds.github.io/futuro2028/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/futuro2028/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/futuro2028/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/futuro2028/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo do vigia ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:center}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+  /* padrão v2: manchete em 3 linhas, banner alinhado ao topo */
+  .manchete{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+  .hero .f2{align-self:start}
+  @media (max-width:900px){.manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}}
+  /* futuro2028: escada */
+  .escada-fig{margin:26px 0 8px}.escada-fig img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
+  .esc{width:100%;max-width:340px;display:block;margin:0 auto}
+  .esc .d{fill:var(--nd);stroke:var(--line);stroke-width:2}
+  .esc .dl{font:800 20px Sora,sans-serif;fill:var(--mut);text-anchor:middle}
+  .nota-relogio{margin-top:18px}
+  @keyframes pulsa{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+  .esc[data-n="1"] .d1{fill:#ef4444;stroke:none;animation:pulsa 2.4s ease-in-out infinite}
+  .esc[data-n="1"] .d1+*{}
+  .esc[data-n="2"] .d1{fill:#ef4444;opacity:.35;stroke:none}
+  .esc[data-n="2"] .d2{fill:#f97316;stroke:none;animation:pulsa 2.4s ease-in-out infinite}
+  .esc[data-n="2"] .d2+*{}
+  .esc[data-n="3"] .d1{fill:#ef4444;opacity:.35;stroke:none}
+  .esc[data-n="3"] .d2{fill:#f97316;opacity:.35;stroke:none}
+  .esc[data-n="3"] .d3{fill:#facc15;stroke:none;animation:pulsa 2.4s ease-in-out infinite}
+  .esc[data-n="3"] .d3+*{}
+  .esc[data-n="4"] .d1{fill:#ef4444;opacity:.35;stroke:none}
+  .esc[data-n="4"] .d2{fill:#f97316;opacity:.35;stroke:none}
+  .esc[data-n="4"] .d3{fill:#facc15;opacity:.35;stroke:none}
+  .esc[data-n="4"] .d4{fill:#22c55e;stroke:none;animation:pulsa 2.4s ease-in-out infinite}
+  .esc[data-n="4"] .d4+*{}
+  .esc[data-n="5"] .d1{fill:#ef4444;opacity:.35;stroke:none}
+  .esc[data-n="5"] .d2{fill:#f97316;opacity:.35;stroke:none}
+  .esc[data-n="5"] .d3{fill:#facc15;opacity:.35;stroke:none}
+  .esc[data-n="5"] .d4{fill:#22c55e;opacity:.35;stroke:none}
+  .esc[data-n="5"] .d5{fill:#22d3ee;stroke:none;animation:pulsa 2.4s ease-in-out infinite}
+  .esc[data-n="5"] .d5+*{}
+  .esc text{pointer-events:none}
+  .esc[data-n="1"] text:nth-of-type(1){fill:#0c0c10}
+  .esc[data-n="2"] text:nth-of-type(2){fill:#0c0c10}
+  .esc[data-n="3"] text:nth-of-type(3){fill:#0c0c10}
+  .esc[data-n="4"] text:nth-of-type(4){fill:#0c0c10}
+  .esc[data-n="5"] text:nth-of-type(5){fill:#0c0c10}
+  @media (prefers-reduced-motion:reduce){.esc .d{animation:none!important}}
+</style>
+
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções">
+    <a href="#degraus">5 degraus</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#video">Vídeos</a><a href="#prova">Medido</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a class="on" href="./" aria-current="true">PT</a>
+    <a href="en/">EN</a>
+    <a href="es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="vigia">Escada 2028</span> <span class="esp">Os 5 degraus da automação</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">2028 será para poucos.</span> <span class="l">A IA já sobe a escada.</span> <span class="l"><em>Descubra o seu degrau.</em></span></span>
+    </h1>
+    <p class="lead">Quem ainda faz à mão o que a IA já faz sozinha está ficando para trás, e quase ninguém mede isso. A Escada 2028 separa o trabalho em cinco degraus, do manual ao autônomo. Você cola um pedido na IA que já usa, ela mostra em que degrau está cada tarefa sua qual tarefa subir primeiro e um plano de 30 dias.</p>
+  </div>
+  <figure class="f2"><img src="assets/banner.jpg" alt="Escada 2028: a IA já sobe sozinha, descubra o seu degrau" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" id="copiarTopo" href="#comecar">Copiar o pedido e começar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#degraus">Ver os 5 degraus</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e sem programar: você cola um pedido no Claude, no ChatGPT ou no Gemini.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Precisa só da lista das tarefas da sua semana e de uns 20 minutos.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido: mais de 80% do código novo aceito na Anthropic em maio de 2026 foi escrito pela própria IA.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="assets/hero.jpg" alt="Uma pessoa começa a subir uma escada longa, degrau por degrau" width="1100" height="734"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">Em uma frase</p>
+  <p class="frase"><strong>Você quer chegar a 2028 do lado de quem comanda a IA, não de quem foi trocado por ela.</strong> A Escada 2028 é um kit gratuito que mostra os cinco degraus da automação e traz um pedido pronto para a sua IA medir onde você está:</p>
+  <ul class="tres-j">
+    <li><b>os 5 degraus</b>, do "você faz tudo" ao "a IA cuida e chama você";</li>
+    <li><b>o seu degrau hoje</b>, tarefa por tarefa;</li>
+    <li><b>o próximo degrau</b>, com um plano de 30 dias e o que deve continuar com você.</li>
+  </ul>
+  <p class="mut">Previsão não é fato: cada número desta página tem a fonte e a data.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quem</p>
+  <h2>É para você se…</h2>
+  <div class="publicos">
+    <article class="pub"><img src="assets/quem-escritorio.jpg" alt="Profissional de escritório confiante enquanto a IA organiza planilhas e e-mails" loading="lazy" width="1200" height="800">
+      <h3>Você trabalha em escritório</h3>
+      <p>Planilha, e-mail, relatório e conferência tomam a sua semana. Você quer saber quais dessas tarefas a IA já faz sozinha antes que alguém decida isso por você.</p>
+      <p class="usa">Usa: <b>o seu degrau hoje</b></p></article>
+    <article class="pub"><img src="assets/quem-autonomo.jpg" alt="Criador autônomo confere no celular um trabalho que a IA terminou" loading="lazy" width="1200" height="800">
+      <h3>Você trabalha por conta</h3>
+      <p>Cada hora sua vale dinheiro. Subir duas tarefas do degrau 1 para o 3 devolve horas para o que só você faz: atender, criar, vender.</p>
+      <p class="usa">Usa: <b>o próximo degrau</b></p></article>
+    <article class="pub"><img src="assets/quem-dono.jpg" alt="Dona de pequena empresa decide com a equipe quais tarefas sobem primeiro" loading="lazy" width="1200" height="800">
+      <h3>Você tem uma equipe</h3>
+      <p>Você quer um mapa simples para decidir o que a IA assume, o que a equipe só confere e o que nunca sai da mão de uma pessoa.</p>
+      <p class="usa">Usa: <b>os 5 degraus</b> e o que fica com você</p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="Escada 2028: liste as tarefas, a IA acha o degrau, suba um em 30 dias" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Como funciona</p>
+  <h2>Como funciona, em 3 passos</h2>
+  <p class="sub">Você trabalha no passo 1 e decide no 3. A IA faz a conta no meio.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Liste as tarefas da sua semana</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Cola o pedido e responde: as 10 tarefas que mais tomam o seu tempo e quantas horas cada uma leva.</p></div>
+      <p class="porque"><span>Por quê</span>Ninguém sobe a escada inteira de uma vez. Você sobe tarefa por tarefa.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>A IA acha o degrau de cada uma</h3></header>
+      <div class="quem"><span class="tag ia">A IA</span><p>Lê os 5 degraus do kit e classifica cada tarefa: quem começa, quem faz a maior parte e quando você entra.</p></div>
+      <p class="porque"><span>Por quê</span>Três perguntas simples dizem o degrau. Sem planilha, sem jargão.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Você sobe um degrau em 30 dias</h3></header>
+      <div class="quem"><span class="tag ia">A IA</span><p>Sugere as 2 tarefas que mais devolvem horas e monta um plano de 4 semanas, uma ação por semana.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Diz sim ao que fizer sentido. O que é crítico fica com a sua aprovação.</p></div>
+      <p class="porque"><span>Por quê</span>Um degrau por vez, com controle, é o que funciona. Subir tudo de uma vez é o erro mais comum.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== OS 5 DEGRAUS ========== -->
+<section id="degraus"><div class="wrap">
+  <p class="kicker">Os 5 degraus</p>
+  <h2>Cinco degraus, do manual ao autônomo</h2>
+  <p class="sub">"AL" vem de nível de automação, em inglês. Quanto mais alto o degrau, menos você faz e mais você decide.</p>
+  <figure class="largo escada-fig"><img src="assets/escada.jpg" alt="Escada de néon com os cinco degraus: AL1 manual, AL2 assistido, AL3 autônomo, AL4 verificação, AL5 autônomo total, subindo de 2027 para 2028" loading="lazy" width="1600" height="900"></figure>
+  <div class="jeitos-l">
+    <article class="jeito-l">
+      <div class="jl-diag"><svg class="esc" data-n="1" viewBox="0 0 340 200" role="img" aria-label="Degrau 1 de 5 aceso">
+    <rect class="d d1" x="10"  y="150" width="64" height="40" rx="8"/>
+    <rect class="d d2" x="74"  y="118" width="64" height="72" rx="8"/>
+    <rect class="d d3" x="138" y="86"  width="64" height="104" rx="8"/>
+    <rect class="d d4" x="202" y="54"  width="64" height="136" rx="8"/>
+    <rect class="d d5" x="266" y="22"  width="64" height="168" rx="8"/>
+    <text class="dl" x="42" y="176">1</text><text class="dl" x="106" y="144">2</text><text class="dl" x="170" y="112">3</text><text class="dl" x="234" y="80">4</text><text class="dl" x="298" y="48">5</text>
+  </svg></div>
+      <div class="jl-txt">
+        <p class="num">Degrau 1 · AL1</p>
+        <h3>Manual: você faz tudo</h3>
+        <p class="bom">Você começa, faz e termina. A IA não entra.</p>
+        <p>É onde está quase todo trabalho repetitivo: copiar dados de um e-mail para a planilha, montar o mesmo relatório toda sexta, responder a mesma pergunta de cliente.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> lavar a louça à mão todo dia, mesmo com a máquina na cozinha.</p>
+        <ul class="chips"><li>quem faz: você</li><li>para subir: faça a próxima com a IA ao lado</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag"><svg class="esc" data-n="2" viewBox="0 0 340 200" role="img" aria-label="Degrau 2 de 5 aceso">
+    <rect class="d d1" x="10"  y="150" width="64" height="40" rx="8"/>
+    <rect class="d d2" x="74"  y="118" width="64" height="72" rx="8"/>
+    <rect class="d d3" x="138" y="86"  width="64" height="104" rx="8"/>
+    <rect class="d d4" x="202" y="54"  width="64" height="136" rx="8"/>
+    <rect class="d d5" x="266" y="22"  width="64" height="168" rx="8"/>
+    <text class="dl" x="42" y="176">1</text><text class="dl" x="106" y="144">2</text><text class="dl" x="170" y="112">3</text><text class="dl" x="234" y="80">4</text><text class="dl" x="298" y="48">5</text>
+  </svg></div>
+      <div class="jl-txt">
+        <p class="num">Degrau 2 · AL2</p>
+        <h3>Assistido: a IA te ajuda</h3>
+        <p class="bom">Você conduz; a IA dá rascunho, ideia e resumo.</p>
+        <p>Você pede um rascunho de resposta e reescreve, pede o resumo de um documento e decide o que fazer. Cada passo ainda passa pela sua mão.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> o GPS do celular. Ele sugere o caminho, mas quem dirige é você.</p>
+        <ul class="chips"><li>quem faz: você, com a IA ao lado</li><li>para subir: guarde o pedido que funcionou e vire roteiro</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag"><svg class="esc" data-n="3" viewBox="0 0 340 200" role="img" aria-label="Degrau 3 de 5 aceso">
+    <rect class="d d1" x="10"  y="150" width="64" height="40" rx="8"/>
+    <rect class="d d2" x="74"  y="118" width="64" height="72" rx="8"/>
+    <rect class="d d3" x="138" y="86"  width="64" height="104" rx="8"/>
+    <rect class="d d4" x="202" y="54"  width="64" height="136" rx="8"/>
+    <rect class="d d5" x="266" y="22"  width="64" height="168" rx="8"/>
+    <text class="dl" x="42" y="176">1</text><text class="dl" x="106" y="144">2</text><text class="dl" x="170" y="112">3</text><text class="dl" x="234" y="80">4</text><text class="dl" x="298" y="48">5</text>
+  </svg></div>
+      <div class="jl-txt">
+        <p class="num">Degrau 3 · AL3</p>
+        <h3>Autônomo com controle: a IA faz, você aprova</h3>
+        <p class="bom">A IA faz a tarefa inteira; nada vale antes do seu sim.</p>
+        <p>A IA monta o relatório da semana do começo ao fim e você aprova antes de enviar. É o degrau certo para quase tudo que mexe com dinheiro, cliente ou contrato.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> o contador prepara a declaração inteira, e você só assina depois de ler.</p>
+        <ul class="chips"><li>quem faz: a IA</li><li>você: aprova</li><li>para subir: umas 10 aprovações sem correção</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag"><svg class="esc" data-n="4" viewBox="0 0 340 200" role="img" aria-label="Degrau 4 de 5 aceso">
+    <rect class="d d1" x="10"  y="150" width="64" height="40" rx="8"/>
+    <rect class="d d2" x="74"  y="118" width="64" height="72" rx="8"/>
+    <rect class="d d3" x="138" y="86"  width="64" height="104" rx="8"/>
+    <rect class="d d4" x="202" y="54"  width="64" height="136" rx="8"/>
+    <rect class="d d5" x="266" y="22"  width="64" height="168" rx="8"/>
+    <text class="dl" x="42" y="176">1</text><text class="dl" x="106" y="144">2</text><text class="dl" x="170" y="112">3</text><text class="dl" x="234" y="80">4</text><text class="dl" x="298" y="48">5</text>
+  </svg></div>
+      <div class="jl-txt">
+        <p class="num">Degrau 4 · AL4</p>
+        <h3>Verificação: você só confere</h3>
+        <p class="bom">A IA faz e entrega; você confere por amostra ou no fim.</p>
+        <p>A IA concilia o extrato todo dia e você olha só as divergências. Você deixa de fazer e passa a conferir. Na pesquisa de IA da Anthropic, o Claude já conduzia 26% do trabalho em agosto de 2026, segundo o AI Futures Project.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> o piloto automático do avião. O piloto não pilota, mas olha os instrumentos o tempo todo.</p>
+        <ul class="chips"><li>quem faz: a IA</li><li>você: confere</li><li>para subir: só com sinal claro de erro</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag"><svg class="esc" data-n="5" viewBox="0 0 340 200" role="img" aria-label="Degrau 5 de 5 aceso">
+    <rect class="d d1" x="10"  y="150" width="64" height="40" rx="8"/>
+    <rect class="d d2" x="74"  y="118" width="64" height="72" rx="8"/>
+    <rect class="d d3" x="138" y="86"  width="64" height="104" rx="8"/>
+    <rect class="d d4" x="202" y="54"  width="64" height="136" rx="8"/>
+    <rect class="d d5" x="266" y="22"  width="64" height="168" rx="8"/>
+    <text class="dl" x="42" y="176">1</text><text class="dl" x="106" y="144">2</text><text class="dl" x="170" y="112">3</text><text class="dl" x="234" y="80">4</text><text class="dl" x="298" y="48">5</text>
+  </svg></div>
+      <div class="jl-txt">
+        <p class="num">Degrau 5 · AL5</p>
+        <h3>Autônomo total: a IA cuida e chama você</h3>
+        <p class="bom">A IA opera, acompanha e corrige; você só entra quando ela chama.</p>
+        <p>Um agente que responde, agenda e cobra, e te chama nas exceções. Em agosto de 2026, nem a Anthropic tinha tarefa neste degrau. É para pouca coisa, e só com regra clara de quando parar.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> o alarme da casa. Ele vigia sozinho e só liga para você quando algo foge do normal.</p>
+        <ul class="chips"><li>quem faz: a IA</li><li>você: atende o chamado</li><li>nunca para tarefa crítica sem revisão</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>AL1</th><th>AL2</th><th>AL3</th><th>AL4</th><th>AL5</th></tr></thead>
+    <tbody>
+      <tr><th>Quem começa</th><td>você</td><td>você</td><td>a IA, com o seu pedido</td><td>a IA</td><td>a IA</td></tr>
+      <tr><th>Quem faz a maior parte</th><td>você</td><td>você</td><td>a IA</td><td>a IA</td><td>a IA</td></tr>
+      <tr><th>Quando você entra</th><td>em tudo</td><td>em cada passo</td><td>para aprovar</td><td>para conferir</td><td>quando ela chama</td></tr>
+      <tr><th>Serve para tarefa crítica?</th><td>sim</td><td>sim</td><td>sim</td><td>com cuidado</td><td>não</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="mut nota-relogio">Quer medir a sua escada em horas por semana, com gráfico e projeção? O <a href="https://inematds.github.io/relogio-2027/guia/" target="_blank" rel="noopener">Relógio 2027</a> usa a mesma escada de cinco degraus, com nomes e divisão um pouco diferentes (lá o 3 é "a IA colabora" e o 4 "a IA lidera e você revisa").</p>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Questões importantes</p>
+  <h2>Duas perguntas antes de subir</h2>
+  <div class="questao" id="tudo">
+  <h3 class="q-tit"><span>1</span>Devo levar tudo para o degrau 5?</h3>
+  <p class="sub">Não. O degrau 5 é para pouca coisa. Subir sem controle é o jeito mais comum de errar: a Gartner previu, em 25/6/2025, que mais de 40% dos projetos de agentes de IA sejam cancelados até o fim de 2027, por custo, valor incerto ou controle de risco fraco.</p>
+  <figure class="largo m"><img src="assets/q-degrau5.jpg" alt="Na cabine, as mãos fora do manche, a pilota confere os instrumentos do piloto automático" loading="lazy" width="1200" height="800"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>O que pode subir até o fim</h3>
+      <p>Tarefa repetida, com um sinal claro de erro e fácil de desfazer: separar e-mails, resumir reuniões, atualizar uma planilha, avisar de um prazo.</p>
+    </div>
+    <div class="bloco">
+      <h3>O que para no degrau 3 ou 4</h3>
+      <p>Tudo que mexe com dinheiro, saúde, contrato, dado de cliente ou que não dá para desfazer. A IA faz; você aprova ou confere. O pedido do kit já separa essas tarefas.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> você deixa a máquina lavar a louça sozinha, mas não deixa ninguém assinar um cheque no seu nome.</p>
+  </div>
+
+  <div class="questao" id="agora">
+  <h3 class="q-tit"><span>2</span>Por que agora, e não em 2028?</h3>
+  <p class="sub">Porque a escada já está andando. O que foi medido até agora não é desemprego em massa: é a porta de entrada se fechando para quem ainda faz tudo à mão.</p>
+  <figure class="largo m"><img src="assets/q-agora.jpg" alt="Escada rolante de néon sobe enquanto algumas pessoas paradas olham o celular" loading="lazy" width="1200" height="800"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>O que já foi medido</h3>
+      <p>Na Anthropic, mais de 80% do código mesclado em maio de 2026 foi escrito pelo Claude, e os juniores caíram de 27% para 9% das contratações técnicas. Em Stanford, o emprego de jovens de 22 a 25 anos nas profissões mais expostas à IA está cerca de 19% abaixo do esperado.</p>
+    </div>
+    <div class="bloco">
+      <h3>O que é previsão</h3>
+      <p>Os autores do cenário AI 2027 dão de 35% a 65% de chance de surgir, antes de 2028, uma IA que automatiza todo o trabalho de escritório. É previsão, não fato. Mas quem espera a previsão se confirmar para começar chega atrasado.</p>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE COMEÇAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de começar</p>
+  <h2>O que você precisa ter, e o que o kit não promete</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Você precisa de</h3>
+      <ul class="lista sim">
+        <li><div><strong>Uma IA que você já usa.</strong><span>Claude, ChatGPT ou Gemini, no site ou no aplicativo. A versão gratuita serve.</span></div></li>
+        <li><div><strong>A lista das tarefas da sua semana.</strong><span>Não precisa estar pronta: a IA pergunta e monta com você.</span></div></li>
+        <li><div><strong>Uns 20 minutos.</strong><span>É o tempo de responder às perguntas e ler o plano.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O kit não promete</h3>
+      <ul class="lista">
+        <li><div><strong>Dizer o futuro.</strong><span>Previsão é previsão. O kit mostra o que foi medido, com fonte e data.</span></div></li>
+        <li><div><strong>Medir as suas horas sozinho.</strong><span>Quem mede em horas, por script, é o Relógio 2027.</span></div></li>
+        <li><div><strong>Fazer a tarefa por você.</strong><span>Ele diz o degrau e o plano. Subir é com você e a sua IA.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Na prática</p>
+  <h2>Para começar, cole este pedido na sua IA</h2>
+  <ol class="tres">
+    <li><p>Abra o Claude, o ChatGPT ou o Gemini, numa conversa nova.</p></li>
+    <li><p>Cole o pedido e responda às perguntas sobre a sua semana.</p></li>
+    <li><p>Escolha as 2 tarefas que vai subir e siga o plano de 30 dias.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+    </div>
+<pre id="pedidoTxt">Leia a Escada 2028: https://github.com/inematds/futuro2028/blob/main/ESCADA.md
+São os 5 degraus da automação (AL1 manual, AL2 assistido, AL3 a IA faz e eu aprovo, AL4 eu só confiro, AL5 a IA cuida e me chama).
+
+1. Antes de tudo, me pergunte o que eu faço e quais são as 10 tarefas que mais tomam a minha semana, com as horas de cada uma.
+2. Para cada tarefa, diga em que degrau ela está hoje, usando as três perguntas do arquivo (quem começa, quem faz a maior parte, quando eu entro). Mostre numa tabela.
+3. Diga que parte das minhas horas já está no degrau 3 ou acima.
+4. Escolha as 2 tarefas que mais me devolvem horas se subirem um degrau e monte um plano de 4 semanas, uma ação por semana.
+5. Marque as tarefas críticas (dinheiro, saúde, contrato, dado de cliente, o que não dá para desfazer): essas param no degrau 3 ou 4.
+Use linguagem simples. Não trate previsão como fato e não invente número: use só os do arquivo, com a data.
+Se não conseguir abrir o link, use só os cinco degraus descritos aqui e não cite número nenhum.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Quer só entender, sem fazer nada?</h3><p class="mut">Os cinco degraus acima são a explicação inteira. Leia cada um e veja onde estão as suas tarefas.</p></div>
+    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há o que instalar: o kit é o texto dos degraus, lido pela sua IA. Está no repositório <a href="https://github.com/inematds/futuro2028" target="_blank" rel="noopener">github.com/inematds/futuro2028</a>.</p></div>
+    <div class="bloco"><h3>Quer ir além?</h3><p class="mut">Para medir a escada em horas, com projeção, use o <a href="https://inematds.github.io/relogio-2027/guia/" target="_blank" rel="noopener">Relógio 2027</a>. Para as 10 previsões de IA para 2027, com a data de conferir cada uma, o <a href="https://inematds.github.io/placar-ia-2027/guia/" target="_blank" rel="noopener">Placar 2027</a>. Como o kit é feito está no <a href="https://github.com/inematds/futuro2028#readme" target="_blank" rel="noopener">README</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VÍDEOS ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Vídeos</p>
+  <h2>Prefere assistir?</h2>
+  <div class="videos">
+    <figure class="short"><a href="https://www.youtube.com/shorts/uGqQoUf0fu4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/uGqQoUf0fu4/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption>A meta: 100 mil robôs por ano. Em que degrau você vai estar?</figcaption></figure>
+    <!-- SHORT-ESCADA: entra o Short da escada (lives4) quando publicado -->
+  </div>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+</div></section>
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p>
+  <h2>O que já foi medido, com fonte e data</h2>
+  <div class="numeros">
+    <div class="numero"><b>&gt; 80%</b><span>do código mesclado na Anthropic em maio de 2026 foi escrito pelo Claude (Anthropic).</span></div>
+    <div class="numero"><b>16 h</b><span>de trabalho humano: metade das tarefas desse tamanho o Claude Mythos Preview já dá conta (METR, laboratório independente, conferido em 28/11/2026).</span></div>
+    <div class="numero"><b>27% → 9%</b><span>foi a queda dos juniores nas contratações técnicas da Anthropic (Anthropic, 16/10/2026).</span></div>
+    <div class="numero"><b>26%</b><span>da pesquisa de IA da Anthropic já era conduzida pelo Claude em agosto de 2026, e nada no degrau 5 (relatado pelo AI Futures Project, 10/11/2026).</span></div>
+  </div>
+  <p class="sub">O dado de 26% é relatado pelo AI Futures Project, como usado no Relógio 2027: vale para a pesquisa de IA da Anthropic, não para a empresa inteira, e não foi conferido de forma independente. A previsão de 35% a 65% para antes de 2028 é dos mesmos autores. A queda de cerca de 19% no emprego de jovens de 22 a 25 anos nas profissões expostas é do Stanford Digital Economy Lab (12/8/2026).</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Perguntas</p>
+  <h2>Perguntas antes de começar</h2>
+  <div class="faq">
+    <details><summary>Preciso programar?</summary><p>Não. Você cola o pedido numa conversa e responde às perguntas da IA.</p></details>
+    <details><summary>Custa alguma coisa?</summary><p>O kit é grátis e aberto. A versão gratuita do Claude, do ChatGPT ou do Gemini serve.</p></details>
+    <details><summary>A IA vai tirar o meu emprego até 2028?</summary><p>Ninguém sabe. O que foi medido até agora é menos contratação de quem está começando, não demissão em massa. Quem sobe a escada passa a comandar a IA em vez de competir com ela.</p></details>
+    <details><summary>Qual a diferença para o Relógio 2027?</summary><p>A Escada 2028 é a conversa rápida: em 20 minutos você sabe o seu degrau e o próximo passo. O Relógio 2027 mede em horas por semana, com script e projeção até o degrau 5.</p></details>
+    <details><summary>Posso colocar dados da empresa no pedido?</summary><p>Não é preciso. Descreva as tarefas com palavras comuns ("conferir notas fiscais", "responder clientes"), sem nomes, valores ou dados de clientes.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>E você: em qual degrau está hoje?</h2>
+  <p>Venha contar e ver outros kits grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Escada 2028 · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/futuro2028" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
+
+<script>
+(function(){
+  var K='futuro2028-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Tema escuro' : 'Tema claro'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copiado'; av.textContent='Pedido copiado.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Selecione o texto e copie'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  var topo=document.getElementById('copiarTopo'); if(topo) topo.addEventListener('click',function(){ if(direto()) ok(); });
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+</script>
+</body>
+</html>
