@@ -12,7 +12,7 @@ You want to reach 2028 on the side of those who direct AI, not those who were re
 
 Full guide (landing page + step by step): **https://inematds.github.io/futuro2028/guia/en/**
 
-🎬 Video (in Portuguese): https://www.youtube.com/shorts/uGqQoUf0fu4
+🎬 Video (in Portuguese): https://www.youtube.com/shorts/uGqQoUf0fu4 · https://www.youtube.com/watch?v=y09JsBzfO0Q
 
 ## To get started: paste this request into your AI
 

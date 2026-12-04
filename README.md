@@ -12,7 +12,7 @@ Você quer chegar a 2028 do lado de quem comanda a IA, não de quem foi trocado 
 
 Guia completo (landing + passo a passo): **https://inematds.github.io/futuro2028/guia/**
 
-🎬 Vídeo: https://www.youtube.com/shorts/uGqQoUf0fu4
+🎬 Vídeo: https://www.youtube.com/shorts/uGqQoUf0fu4 · https://www.youtube.com/watch?v=y09JsBzfO0Q
 
 ## Para começar: cole este pedido na sua IA
 

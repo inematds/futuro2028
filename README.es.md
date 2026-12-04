@@ -12,7 +12,7 @@ Quieres llegar a 2028 del lado de quienes dirigen la IA, no de quienes fueron re
 
 Guía completa (landing + paso a paso): **https://inematds.github.io/futuro2028/guia/es/**
 
-🎬 Video: https://www.youtube.com/shorts/uGqQoUf0fu4
+🎬 Video: https://www.youtube.com/shorts/uGqQoUf0fu4 · https://www.youtube.com/watch?v=y09JsBzfO0Q
 
 ## Para empezar: pega este pedido en tu IA
 
