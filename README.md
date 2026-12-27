@@ -40,6 +40,32 @@ Se a sua IA não abrir links, abra o [ESCADA.md](ESCADA.md), copie o texto e col
 - [Relógio 2027](https://github.com/inematds/relogio-2027): mede a sua escada em horas por semana, com script e projeção até o degrau 5. Lá os degraus 3 e 4 se chamam "a IA colabora" e "a IA lidera e você revisa".
 - [Placar 2027](https://github.com/inematds/placar-ia-2027): as 10 previsões de IA para 2027, com o sinal e a data de conferir cada uma.
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Você só precisa de uma conta no Claude, no ChatGPT ou no Gemini, e a versão gratuita serve. O kit não cobra por uso: a conversa só gasta o limite do plano que você já tem. Se quiser um plano pago, confira o preço no site oficial.
+
+- **🧠 IA:** Tenta abrir o link dos 5 degraus, pergunta sobre a sua semana, acha o degrau de cada tarefa e monta o plano de 4 semanas. Gasta o limite do seu plano, gratuito ou pago.
+- **⚙️ Programa, sem IA:** Nada para instalar. O guia abre no navegador, e o botão de copiar o pedido funciona sem gastar IA.
+
+## O que vem no kit
+
+Este kit serve para você descobrir em que degrau da automação está cada tarefa da sua semana e sair com um plano de 30 dias para subir o próximo, sem perder o controle. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Pedido pronto para a sua IA](README.md)**: pergunta as suas 10 tarefas, pede o degrau de cada uma numa tabela e um plano de 4 semanas para subir duas delas.
+- **[Os 5 degraus da automação](ESCADA.md)**: mostra, em cada degrau, quem faz a tarefa, o que sobra para você e um exemplo do dia a dia.
+- **[Três perguntas para achar o degrau](ESCADA.md)**: ajuda a reconhecer onde a tarefa está: quem começa, quem faz a maior parte e quando você entra.
+- **[Como subir um degrau](ESCADA.md)**: explica cada passagem, da primeira tarefa com a IA ao lado até ela tocar tudo e chamar você quando há sinal de erro.
+- **[O que fica com você](ESCADA.md)**: separa as tarefas críticas, como dinheiro, saúde e contrato, que param no degrau 3 ou 4.
+
+**O que vem junto**
+
+- **[Números com fonte](ESCADA.md)**: reúne o que já foi medido sobre IA e trabalho, diz de onde veio cada número e avisa o que é só previsão.
+- **[Versão em inglês](ESCADA.en.md)**: traz o texto completo dos degraus em inglês, para copiar e colar na conversa se a sua IA não abrir o link.
+- **[Versão em espanhol](ESCADA.es.md)**: traz o texto completo dos degraus em espanhol, para copiar e colar na conversa se a sua IA não abrir o link.
+- **[Imagem da escada](arte/escada-pt-916.jpg)**: resume os 5 degraus numa imagem em pé, em português, boa para ver no celular.
+
 ---
 
 ## Instalação técnica

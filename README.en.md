@@ -41,6 +41,32 @@ If your AI doesn't open links, open [ESCADA.en.md](ESCADA.en.md), copy the text 
 - [Relógio 2027](https://github.com/inematds/relogio-2027/blob/main/README.en.md): measures your ladder in hours per week, with a script and a projection up to step 5. There, steps 3 and 4 are called "AI collaborates" and "AI leads and you review".
 - [Placar 2027](https://github.com/inematds/placar-ia-2027/blob/main/README.en.md): the 10 AI predictions for 2027, with the signal to watch and the date to check each one.
 
+## How much it costs
+
+The guide and the kit are free. All you need is a Claude, ChatGPT, or Gemini account, and the free version works. The kit doesn't charge per use: the conversation only uses up the limit of the plan you already have. If you want a paid plan, check the price on the official site.
+
+- **🧠 AI:** It tries to open the link to the 5 steps, asks about your week, finds the step for each task, and builds the 4-week plan. It uses up your plan's limit, free or paid.
+- **⚙️ Software, no AI:** Nothing to install. The guide opens in your browser, and the button to copy the prompt works without using any AI.
+
+## What’s in the kit
+
+This kit helps you find out which step of automation each task in your week is on and come away with a 30-day plan to climb to the next one, without losing control. Here’s what you get:
+
+**The main pieces**
+
+- **[Ready-made prompt for your AI](README.en.md)**: asks for your 10 tasks, then asks for the step of each one in a table and a 4-week plan to move two of them up.
+- **[The 5 steps of automation](ESCADA.en.md)**: shows, for each step, who does the task, what's left for you and an everyday example.
+- **[Three questions to find the step](ESCADA.en.md)**: helps you recognize where a task stands: who starts it, who does most of it and when you step in.
+- **[How to climb a step](ESCADA.en.md)**: explains each move up, from the first task with AI by your side to AI handling everything and calling you when there's a sign of an error.
+- **[What stays with you](ESCADA.en.md)**: sets apart the critical tasks, such as money, health and contracts, which stop at step 3 or 4.
+
+**What comes with it**
+
+- **[Numbers with sources](ESCADA.en.md)**: gathers what has already been measured about AI and work, says where each number came from and flags what is only a forecast.
+- **[English version](ESCADA.en.md)**: provides the full text of the steps in English, to copy and paste into the chat if your AI can't open the link.
+- **[Spanish version](ESCADA.es.md)**: provides the full text of the steps in Spanish, to copy and paste into the chat if your AI can't open the link.
+- **[Ladder image](arte/escada-pt-916.jpg)**: sums up the 5 steps in a vertical image, in Portuguese, that's easy to view on your phone.
+
 ---
 
 ## Technical setup

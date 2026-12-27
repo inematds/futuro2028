@@ -41,6 +41,32 @@ Si tu IA no abre enlaces, abre [ESCADA.es.md](ESCADA.es.md), copia el texto y p�
 - [Relógio 2027](https://github.com/inematds/relogio-2027/blob/main/README.es.md): mide tu escalera en horas por semana, con script y proyección hasta el escalón 5. Allí los escalones 3 y 4 se llaman "la IA colabora" y "la IA lidera y tú revisas".
 - [Placar 2027](https://github.com/inematds/placar-ia-2027/blob/main/README.es.md): las 10 predicciones de IA para 2027, con la señal y la fecha para verificar cada una.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Solo necesitas una cuenta en Claude, ChatGPT o Gemini, y la versión gratuita sirve. El kit no cobra por uso: la conversación solo gasta el límite del plan que ya tienes. Si quieres un plan de pago, revisa el precio en el sitio oficial.
+
+- **🧠 IA:** Intenta abrir el link de los 5 escalones, pregunta sobre tu semana, encuentra el escalón de cada tarea y arma el plan de 4 semanas. Gasta el límite de tu plan, gratuito o de pago.
+- **⚙️ Programa, sin IA:** Nada que instalar. La guía se abre en el navegador, y el botón para copiar el pedido funciona sin gastar IA.
+
+## Qué incluye el kit
+
+Este kit te ayuda a descubrir en qué escalón de la automatización está cada tarea de tu semana y a salir con un plan de 30 días para subir al siguiente, sin perder el control. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Pedido listo para tu IA](README.es.md)**: te pregunta tus 10 tareas, pide el escalón de cada una en una tabla y un plan de 4 semanas para subir dos de ellas.
+- **[Los 5 escalones de la automatización](ESCADA.es.md)**: muestra, en cada escalón, quién hace la tarea, qué te queda a ti y un ejemplo del día a día.
+- **[Tres preguntas para encontrar el escalón](ESCADA.es.md)**: ayuda a reconocer dónde está la tarea: quién empieza, quién hace la mayor parte y cuándo entras tú.
+- **[Cómo subir un escalón](ESCADA.es.md)**: explica cada paso de un escalón a otro, desde la primera tarea con la IA al lado hasta que ella se encargue de todo y te llame cuando haya una señal de error.
+- **[Lo que queda en tus manos](ESCADA.es.md)**: separa las tareas críticas, como dinero, salud y contratos, que se detienen en el escalón 3 o 4.
+
+**Lo que viene incluido**
+
+- **[Números con fuente](ESCADA.es.md)**: reúne lo que ya se ha medido sobre IA y trabajo, dice de dónde salió cada número y avisa qué es solo un pronóstico.
+- **[Versión en inglés](ESCADA.en.md)**: trae el texto completo de los escalones en inglés, para copiarlo y pegarlo en la conversación si tu IA no abre el enlace.
+- **[Versión en español](ESCADA.es.md)**: trae el texto completo de los escalones en español, para copiarlo y pegarlo en la conversación si tu IA no abre el enlace.
+- **[Imagen de la escalera](arte/escada-pt-916.jpg)**: resume los 5 escalones en una imagen vertical, en portugués, ideal para ver en el celular.
+
 ---
 
 ## Instalación técnica
