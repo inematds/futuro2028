@@ -6,6 +6,8 @@
 
 ## O que é
 
+> 🪜 **A escada completa, do AL1 ao AL7, com exemplos e quando subir de nível:** [Níveis de autonomia da IA](https://www.inema.club/ia/niveis-de-autonomia-da-ia/), no INEMA.CLUB. É a definição atual da escada; se algum nível estiver descrito de outro jeito aqui, vale a de lá.
+
 Você quer chegar a 2028 do lado de quem comanda a IA, não de quem foi trocado por ela. A Escada 2028 é um kit gratuito que separa o trabalho em cinco degraus da automação, do "você faz tudo" ao "a IA cuida e chama você". Serve para quem trabalha em escritório, por conta própria ou tem uma equipe. Você não precisa programar: cola um pedido na IA que já usa (Claude, ChatGPT ou Gemini), ela diz em que degrau está cada tarefa sua e monta um plano de 30 dias para subir o próximo.
 
 ## 📖 Guia de uso
